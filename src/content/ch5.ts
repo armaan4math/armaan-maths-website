@@ -1,0 +1,155 @@
+import type { Chapter } from "@/lib/types";
+
+const r = String.raw;
+
+const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const yahapur = [25, 24, 26, 28, 30, 35, 39, 43, 49, 56, 59, 44];
+const wahapur = [19, 17, 23, 30, 38, 35, 42, 39, 53, 60, 52, 42];
+
+export const ch5: Chapter = {
+  id: "5",
+  slug: "data",
+  emoji: "📊",
+  title: "Connecting the Dots…",
+  book: "Ganita Prakash Part 2 · Chapter 5 (gegp205)",
+  cover: "from-emerald-500 via-teal-500 to-sky-500",
+  welcome: "This chapter is free marks waiting to be collected. You only ever need two numbers to describe a whole crowd: the fair share (mean) and the one standing in the middle (median). Cricket scores, onion prices and guavas do the teaching here — no heavy theory, just reading data honestly. 🏏🧅",
+  officialPdf: "https://ncert.nic.in/textbook/pdf/gegp205.pdf",
+  concepts: [
+    {
+      id: "c5-question",
+      emoji: "❓",
+      title: "What is a statistical question?",
+      ice: "\"How old are you?\" → one answer. \"How many hours does each student in your class use a phone?\" → a different answer from everyone. The second one is statistical. 📱",
+      idea: [
+        "A question whose answer needs you to **collect data**, and whose values **vary**, is a statistical question.",
+        "**Statistical statement** = a claim about data (an average, a proportion, a prediction).",
+        "Statistics = collect → organise → analyse → interpret → present data.",
+      ],
+      cheat: "Test: **'Will the answers vary?'** Yes → statistical ✅",
+      trap: "\"Do you like reading?\" (asked to one person) is **not** statistical. \"How many students like reading?\" is.",
+      examples: [
+        { q: "Which are statistical? (a) price of a tennis ball in India (b) ages of dogs in your street (d) do you like reading?", steps: ["(a) Yes — it varies by shop and brand.", "(b) Yes — every dog has a different age.", "(d) No — one person, one answer."] },
+      ],
+      check: { q: "Which one is a statistical question?", options: ["What is today's date?", "How tall are the Grade 7 students?", "What is the capital of India?", "What is 5 × 3?"], answer: 1, why: "Heights vary, so you must collect data." },
+    },
+    {
+      id: "c5-mean",
+      emoji: "⚖️",
+      title: "Mean (average) = the fair share",
+      ice: "Five friends bring guavas 🍐: 3, 8, 10, 5, 4. To avoid a fight, put them together and share equally! Total 30 ÷ 5 = 6 each. That 6 is the **mean**.",
+      idea: [
+        r`$\text{Mean} = \dfrac{\text{Sum of all values}}{\text{Number of values}}$`,
+        "The mean is what everyone gets when everything is levelled out. Ancient Indian mathematicians called it **samamiti**.",
+        "**Count the 0s**, but do **not** count \"did not play\" (—).",
+        "When groups are of different sizes, compare **means**, not totals.",
+      ],
+      cheat: r`**Sum = Mean × Count** — every missing-number question starts here!`,
+      trap: r`Textbook series: Shubman 23, 7, 10, 52, 18 = 110 runs. $110\div5 = \mathbf{22}$. If an answer key ever says 21, calculate it yourself and trust your working.`,
+      diagram: { type: "bars", labels: ["A", "B", "C", "D", "E"], series: [{ name: "Guavas", values: [3, 8, 10, 5, 4] }, { name: "Fair share", values: [6, 6, 6, 6, 6] }] },
+      examples: [
+        { q: "Hibiscus flowers: 2, 7, 9, 4, 3. Average?", steps: [r`Sum $= 25$, count $= 5$`, r`Mean $= 25\div5 = 5$ flowers per day`] },
+        { q: "Scores: 57, 13, 0, 84, —, 51, 27. Average?", steps: ["'—' means he did not play → 6 matches.", r`$(57+13+0+84+51+27)\div6 = 232\div6 \approx 38.67$`] },
+      ],
+      check: { q: "Mean of 4, 6, 0, 10?", options: ["5", "6.67", "4", "20"], answer: 0, why: "Sum 20 ÷ 4 (the 0 is counted) = 5." },
+    },
+    {
+      id: "c5-median",
+      emoji: "🎯",
+      title: "Median = the one in the middle",
+      ice: "In the assembly line everyone stands in height order 🧍‍♀️🧍🧍‍♂️ — the person exactly in the **middle** gives you the median.",
+      idea: [
+        "**Sort first** (smallest to largest). Never forget this step!",
+        r`Count **odd** → the middle value. Position $= \frac{n+1}{2}$.`,
+        "Count **even** → take the average of the two middle values.",
+        "The median has equally many values on both sides.",
+      ],
+      cheat: "**SMM: Sort → Middle → (if two are in the middle) Mean of them.**",
+      trap: "Picking the middle number without sorting = the most common mistake ❌",
+      diagram: { type: "dots", data: [118, 165, 170, 173, 175], label: "Poovizhi family heights (cm)" },
+      examples: [
+        { q: "Heights: 170, 173, 165, 118, 175", steps: ["Sorted: 118, 165, **170**, 173, 175", "Median = **170 cm**"] },
+        { q: "Heights: 169, 173, 155, 165, 160, 164", steps: ["Sorted: 155, 160, **164, 165**, 169, 173", r`Median $= (164+165)\div2 = 164.5$ cm`] },
+      ],
+      check: { q: "Median of 9, 2, 7, 4, 6?", options: ["7", "6", "4", "5.6"], answer: 1, why: "Sorted: 2, 4, 6, 7, 9 → the middle is 6." },
+    },
+    {
+      id: "c5-outlier",
+      emoji: "🛸",
+      title: "Outliers: when the mean misleads",
+      ice: "Four students are around 170 cm and one little brother is 118 cm 👶. The average falls! That odd value is an **outlier**.",
+      idea: [
+        "An outlier is a value far away from the rest of the data.",
+        "An outlier **pulls the mean** towards it; the median barely moves.",
+        "Low outlier → mean < median. High outlier → mean > median.",
+        "Balanced data → mean ≈ median.",
+      ],
+      cheat: "**The mean follows the outlier** 🧲 — whichever side the outlier sits, the mean moves there.",
+      trap: "Never remove an outlier just because you feel like it — only when the question says so.",
+      diagram: { type: "dots", data: [118, 165, 170, 173, 175], label: "118 is the outlier" },
+      examples: [
+        { q: "Remove 118 and find the Poovizhi family's mean and median.", steps: [r`Mean $= 683\div4 = 170.75$ (it was 160.2)`, r`Median $= (170+173)\div2 = 171.5$`, "The mean changed a lot; the median only a little."] },
+      ],
+      check: { q: "Data: 5, 6, 6, 7, 40. Which is true?", options: ["mean < median", "mean > median", "mean = median", "median = 40"], answer: 1, why: "40 is a high outlier → mean 12.8, median 6." },
+    },
+    {
+      id: "c5-dotplot",
+      emoji: "⚫",
+      title: "Dot plot, range and variability",
+      ice: "Every student places one slipper on a number line 🩴 — wherever the crowd is, the dots pile up!",
+      idea: [
+        "Dot plot: one dot per value on a number line; repeated values stack upward.",
+        "**Minimum, maximum and range** (= max − min) are visible at once.",
+        "Variability = how spread out the data is.",
+        "Weakness: the original order (month by month) is lost.",
+      ],
+      cheat: r`$\text{Range} = \text{Max} - \text{Min}$. The mean and median always lie **between the minimum and the maximum**.`,
+      trap: "Keep the spacing on the number line equal — otherwise the picture lies.",
+      diagram: { type: "dots", data: yahapur, label: "Yahapur onion prices (₹)" },
+      examples: [
+        { q: "Range of onion prices: Yahapur vs Wahapur", steps: [r`Yahapur $= 59-24 = 35$`, r`Wahapur $= 60-17 = 43$`, "Wahapur prices are more spread out."], diagram: { type: "dots", data: wahapur, label: "Wahapur onion prices (₹)" } },
+      ],
+      check: { q: "Range of 12, 30, 7, 21?", options: ["23", "30", "18", "9"], answer: 0, why: "30 − 7 = 23." },
+    },
+    {
+      id: "c5-bar",
+      emoji: "📶",
+      title: "Double / clustered bar graph",
+      ice: "Put two friends' marks side by side, month by month — in one look you see who led and when. 👯",
+      idea: [
+        "Bars for two (or more) data sets go **next to each other**, in different colours.",
+        "Always write the **scale** (for example 1 unit = ₹10).",
+        "Give a title, name both axes and add a key/legend.",
+        "If the scale does not start at zero, differences can look bigger than they are — read carefully.",
+      ],
+      cheat: "**T-S-A-K** checklist: **T**itle · **S**cale · **A**xes · **K**ey. Those marks are already yours! ✅",
+      trap: "Keep bar widths equal and the gaps between groups equal.",
+      diagram: { type: "bars", labels: months, series: [{ name: "Yahapur", values: yahapur }, { name: "Wahapur", values: wahapur }] },
+      examples: [
+        { q: "In October, where are onions costlier?", steps: ["Yahapur ₹56, Wahapur ₹60.", "**Wahapur**, ₹4 more."] },
+      ],
+      check: { q: "When do we use a double bar graph?", options: ["One data set only", "To compare two data sets", "To measure angles", "To find the median"], answer: 1, why: "It is made for side-by-side comparison." },
+    },
+  ],
+  qa: [
+    { id: "5q1", group: "p.99 · Statistical questions", q: "Which are statistical? (a) price of a tennis ball in India (b) ages of dogs in the street (c) what fraction of students like mountain climbing (d) do you like reading? (e) how many bricks in a wall (f) who was the best bowler yesterday (g) rainfall pattern in Barmer last year", a: ["**Statistical:** (a), (b), (c), (g) — the data varies.", "**Not:** (d) — a single answer.", "(e) and (f) are arguable: one wall / one match gives one answer, so usually **not statistical** — writing the reason matters."] },
+    { id: "5q2", group: "p.101", q: "Bat-and-ball bounces: 6, 2, 9, 5, 4, 6, 3, 5. Average?", a: ["Sum = 40, count = 8", "Mean = **5 bounces**"] },
+    { id: "5q3", group: "p.101", q: "100 m race: Nikhil 17,18,17,16,19,17,18 · Sunil 20,18,18,17,16,16,17. Who was quicker on average?", a: ["Nikhil: 122 ÷ 7 ≈ 17.43 s", "Sunil: 122 ÷ 7 ≈ 17.43 s", "**Both equal!** (trick question 😉)"] },
+    { id: "5q4", group: "p.101", q: "School enrolment: 1555, 1670, 1750, 2013, 2040, 2126. Mean?", a: ["Sum = 11154", "Mean = 11154 ÷ 6 = **1859**"] },
+    { id: "5q5", group: "p.112", q: "Median of the onion prices — Yahapur and Wahapur.", a: ["Yahapur sorted: 24,25,26,28,30,35,39,43,44,49,56,59 → (35+39)/2 = **₹37**", "Wahapur sorted: 17,19,23,30,35,38,39,42,42,52,53,60 → (38+39)/2 = **₹38.50**"], diagram: { type: "bars", labels: months, series: [{ name: "Yahapur", values: yahapur }, { name: "Wahapur", values: wahapur }] } },
+    { id: "5q6", group: "p.112", q: "Pets: 0,1,0,4,8,0,0,2,1,1,5,3,4,0,0,—,10,25,2,—,2,4. Mean and median?", a: ["'—' = absent, do not count → 20 values, sum 72.", "Mean = **3.6**, median = **2**", "A value like 25 is an outlier that drags the mean upward."], diagram: { type: "dots", data: [0,1,0,4,8,0,0,2,1,1,5,3,4,0,0,10,25,2,2,4] } },
+    { id: "5q7", group: "p.112", q: "Heights of 29 palm trees (50,45,43,52,61,63,46,55,60,55,59,56,56,49,54,65,66,51,44,58,60,54,52,57,61,62,60,60,67). Mean, median, and how many are below average?", a: ["Sum = 1621, n = 29 → mean ≈ **55.9 ft**", "Median (15th value) = **56 ft**", "Below the average: **13 trees**"], diagram: { type: "dots", data: [50,45,43,52,61,63,46,55,60,55,59,56,56,49,54,65,66,51,44,58,60,54,52,57,61,62,60,60,67] } },
+    { id: "5q8", group: "p.112", q: "Water use: 5.6, 8, 3.09, 12.9, 6.5, 12.1, 11.3, 20.5, 7.4 L. (a) Can the mean or median be between 25 and 30? (b) Can they be below the minimum or above the maximum?", a: ["(a) No — every value is 20.5 or less. (mean = 9.71, median = 8)", "(b) Never — the mean and median always lie between the minimum and the maximum."] },
+    { id: "5q9", group: "p.113", q: "Newborn weights — boys: 3.5,4.1,2.6,3.2,3.4,3.8 · girls: 4.0,3.1,3.4,3.7,2.5,3.4. Compare them.", a: ["Boys: mean ≈ 3.43, median 3.45", "Girls: mean 3.35, median 3.4", "Boys are slightly heavier; both distributions are very similar."] },
+    { id: "5q10", group: "p.113", q: "Sumo wrestlers: 295.2, 250.7, 234.1, 221.0, 200.9 kg · ballet dancers: 40.3, 37.6, 38.8, 45.5, 44.1, 48.2 kg. How many times heavier is a sumo wrestler?", a: ["Sumo mean ≈ 240.4 kg", "Ballet mean ≈ 42.4 kg", "About **5.7 times** (≈ 6 times)"] },
+    { id: "5q11", group: "p.129–130", q: "Points — A: 14,16,10,10 · B: 0,8,6,4 · C: 8,11,DNP,13. (a) Mean of A? (b) Divide C by 3 or 4? What about B? (c) Best performer?", a: ["(a) 50 ÷ 4 = **12.5**", "(b) C: **3** (he did not play one game). B: **4** (a score of 0 is still a game) → 4.5", "(c) A = 12.5, C ≈ 10.67, B = 4.5 → **A** is best."] },
+    { id: "5q12", group: "p.130", q: "Quiz — Group 1: 85,76,90,85,39,48,56,95,81,75 · Group 2: 68,59,73,86,47,79,90,93,86. Compare using mean and median.", a: ["G1: mean 73, median 78.5", "G2: mean ≈ 75.67, median 79", "**Group 2** did slightly better."] },
+    { id: "5q13", group: "p.130", q: "Heights of 17 students: 106,110,123,125,117,120,112,115,110,120,115,102,115,115,109,115,101. How do you split them into two equal groups? Guess their age.", a: ["Sorted: 101,102,106,109,110,110,112,115,115,115,115,115,117,120,120,123,125", "Median = 115. Since 17 is odd and several students are exactly 115, make it 8 and 8 (keep the middle one aside or as referee) and break the tie by measuring to millimetres.", "From the growth table this is about **6–7 years old**."], diagram: { type: "dots", data: [106,110,123,125,117,120,112,115,110,120,115,102,115,115,109,115,101] } },
+    { id: "5q14", group: "p.130", q: "Two sections, each with 15 boys and 15 girls. One section's mean height is 154.2 cm. What about the other?", a: ["**(d) It cannot be determined** — we have no data at all about the second section."] },
+    { id: "5q15", group: "p.127", q: "Height table: did the average rise at every age from 1989 to 2019? Are 13-year-old girls (1989) taller than 14-year-old girls (2009)? Are 15-year-old boys (2019) taller than 16-year-old boys (1989)?", a: ["First: **True**", "Second: 143.2 vs 148 → **False**", "Third: 159 > 158.9 → **True**"] },
+    { id: "5q16", group: "p.124 · Double bar graph", q: "EV registrations: Gujarat 69000, 89000, 78000 · Delhi 62000, 74000, 81000 (2022–24). Draw the graph and describe the pattern.", a: ["Scale: 1 unit = 10,000.", "Gujarat: peaked in 2023, fell in 2024.", "Delhi: rose every year."], diagram: { type: "bars", labels: ["2022", "2023", "2024"], series: [{ name: "Gujarat", values: [69000, 89000, 78000] }, { name: "Delhi", values: [62000, 74000, 81000] }] } },
+    { id: "5q17", group: "p.123 · Double bar graph", q: "Superpower choice (w = water, a = air, s = space, n = none), Grade 5 vs Grade 9 — draw the graph.", a: ["Grade 5: water 6, air 13, space 2, none 4", "Grade 9: water 6, air 8, space 9, none 2", "Grade 5 prefers air; Grade 9 prefers space."], diagram: { type: "bars", labels: ["Water", "Air", "Space", "None"], series: [{ name: "Grade 5", values: [6, 13, 2, 4] }, { name: "Grade 9", values: [6, 8, 9, 2] }] } },
+    { id: "5q18", group: "p.124 · Temperature", q: "Jodhpur — day 1: 20,18,16,20,26,34,30,24 · day 2: 37,34,30,33,37,43,42,39 (°C). Which months could these be?", a: ["Scale 1 unit = 4°C.", "Day 2 (30–43°C): peak summer — May/June.", "Day 1 (16–34°C): mild weather — like March or October."], diagram: { type: "bars", labels: ["12a", "3a", "6a", "9a", "12p", "3p", "6p", "9p"], series: [{ name: "Day 1", values: [20,18,16,20,26,34,30,24] }, { name: "Day 2", values: [37,34,30,33,37,43,42,39] }] } },
+    { id: "5q19", group: "p.132 · Sudoku", q: "Week 1: 410,400,370,340,360,400,320,330,310 · Week 2: 320,290,380,280,270,230,220,240 (seconds). Describe the data.", a: ["Overall mean ≈ 321.8 s, median 320 s", "Week 1 mean = 360 s; Week 2 mean = 278.75 s", "In Week 2 Aditi became **much faster** 🎉"] },
+  ],
+};
